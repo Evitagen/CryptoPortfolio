@@ -35,7 +35,7 @@ namespace Crypto.API.Controllers
         {
             List<string> coins = new List<string>();
             coins = await _repo.GetCoinNamesList();
-            _coinlist = await GetCoinsInterval.GetCoinList_API(coins);      // call to set timer going that runs continuasly 
+            _coinlist = await PriceRefreshService.EnsureLoadedAsync(coins);   // background service keeps it fresh
             return Ok(_coinlist);
         }
 

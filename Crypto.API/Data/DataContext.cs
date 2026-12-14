@@ -26,13 +26,8 @@ namespace Crypto.API.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // Swap for dev
-
-            // var server = API_KEY_COINMCAP.serverName; 
-            // var port = API_KEY_COINMCAP.port;
-            // var user = API_KEY_COINMCAP.user;
-            // var password = API_KEY_COINMCAP.password;
-            // var database = API_KEY_COINMCAP.database;
+            // Only apply the fallback when DI has not configured the context.
+            if (optionsBuilder.IsConfigured) return;
 
             var server = API_KEY_COINMCAP.serverNameDev;
             var port = API_KEY_COINMCAP.portDev;
@@ -40,9 +35,7 @@ namespace Crypto.API.Data
             var password = API_KEY_COINMCAP.passwordDev;
             var database = API_KEY_COINMCAP.databaseDev;
 
-
-            //optionsBuilder.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true");
-            optionsBuilder.UseSqlServer($"Server={server};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true");
+            optionsBuilder.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true;TrustServerCertificate=True");
 
         }
 

@@ -44,7 +44,7 @@ namespace Crypto.API
                    var password = Configuration["DBPassword"] ?? API_KEY_COINMCAP.passwordDev;
                    var database = Configuration["Database"] ?? API_KEY_COINMCAP.databaseDev;
 
-                   services.AddDbContext<DataContext>(options => options.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true"));
+                   services.AddDbContext<DataContext>(options => options.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true;TrustServerCertificate=True"));
 
 
                    //   services.AddDbContext<DataContext>(x => {
@@ -68,7 +68,7 @@ namespace Crypto.API
                    var password = Configuration["DBPassword"] ?? API_KEY_COINMCAP.password;
                    var database = Configuration["Database"] ?? API_KEY_COINMCAP.database;
 
-                   services.AddDbContext<DataContext>(options => options.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true"));
+                   services.AddDbContext<DataContext>(options => options.UseSqlServer($"Server={server},{port};Database={database};User ID={user};Password={password};MultipleActiveResultSets=true;TrustServerCertificate=True"));
 
                    //   services.AddDbContext<DataContext>(x => {
                    //        // x.UseLazyLoadingProxies();
@@ -93,7 +93,7 @@ namespace Crypto.API
             services.AddScoped<IAuthRepository, AuthRepository>();
             services.AddTransient<ICryptoRepository, CryptoRepository>();
             services.AddScoped<CoinList>();
-            services.AddScoped<GetCoinsInterval>();
+            services.AddHostedService<PriceRefreshService>();
             services.AddSingleton<IConfiguration>(Configuration);
             services.AddSignalR();
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
